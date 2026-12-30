@@ -2,87 +2,47 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BeerDang • Dalat After Hours</title>
-<meta name="description" content="A neon ASCII toast from the pine hills of Dalat. Cold beer, warm hearts, no carrier.">
+<title>BeerDang • Dalat at Dusk</title>
+<meta name="description" content="Dalat at dusk. A retro pine forest, a lake and a toast for BeerDang's Telehack profile.">
 <style>
-*{box-sizing:border-box}body{background:#080819;color:#fff5d5;margin:0;padding:clamp(14px,4vw,54px) 3vw;font:16px/1.5 system-ui,sans-serif}
-main{max-width:900px;margin:auto}aside{margin:26px auto 0;padding-top:17px;border-top:1px solid #37304b}
-nav,form{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-nav{margin-bottom:16px;font:700 12px/1.4 monospace;letter-spacing:1px;color:#a5fce9}
-button,input{border-radius:6px;font:600 14px/1.4 monospace;padding:12px;border:1px solid #54466d}
-button{background:#93ffdf;color:#12122a;cursor:pointer;border-color:transparent}
-#pause{background:transparent;color:#ffdb9a;border-color:#665072;padding:6px 12px;font-size:12px}
-input{flex:1;min-width:0;color:#fff3c2;background:#18162a}label{display:block;font:700 13px monospace;letter-spacing:.15em;color:#ffac98;margin:0 0 10px}
-button:focus-visible,input:focus-visible{outline:2px solid #ffbe69;outline-offset:3px}
-@media(max-width:530px){input{flex-basis:100%;font-size:12px}#copy{width:100%}nav{font-size:10px}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;align-items:center;background:#030614;color:#ffecc2;font:15px/1.55 'Courier New',monospace}
+main{margin:6vh 0 6vh 6vw;width:min(608px,51vw)}
+header{color:#83f7db;letter-spacing:.18em;font-weight:bold;font-size:13px}
+h1{font:900 clamp(38px,5.2vw,78px)/.98 'Courier New',monospace;letter-spacing:-.065em;margin:.46em 0;color:#fff3c6;text-shadow:0 3px #f65858,0 6px #832654}
+p{color:#d2d3e8;margin:22px 0 16px;font:16px/1.5 system-ui,sans-serif}
+textarea{resize:none;overflow-wrap:anywhere;display:block;border:1px solid #766092;background:#0c0d24d9;color:#ffda8c;font:clamp(11px,1.16vw,14px)/1.6 monospace;padding:14px 10px;width:100%;border-radius:5px}
+button,a{font:700 14px/1.4 monospace}
+button{border:0;cursor:pointer;background:#80ffe2;color:#0b122c;padding:12px 19px;border-radius:5px}
+button:hover{background:#ffedb6}
+a{color:#a7dbe9;text-underline-offset:4px}
+nav{display:flex;align-items:center;gap:20px;margin:16px 0;flex-wrap:wrap}
+code{color:#91ffdf}#motion{background:none;color:#c7c7dc;text-decoration:underline;text-underline-offset:4px;padding:0;font-weight:400;font-size:13px}
+:focus-visible{outline:2px solid #ffcf62;outline-offset:4px}
+@media(max-width:1049px){body{align-items:start}main{width:min(90vw,590px);margin:8vh auto}p{font-size:14px}textarea{resize:none;overflow-wrap:anywhere;display:block;font-size:12px;padding:10px 8px;height:5.2em}nav{gap:14px}button,a{font-size:13px}h1{font-size:clamp(38px,8vw,68px)}}
 </style>
 <body>
+<script src="./profile.js"></script>
 <main>
-<nav><span>BEERDANG &nbsp; / &nbsp; DALAT AFTER HOURS</span><button type="button" id="pause">Pause</button></nav>
-<script>
-// BeerDang | Dalat After Hours. Self-contained artwork, no requests or tracking.
-(() => {
-  const script = document.currentScript;
-  if (!script || !script.parentElement) return;
-  const box = document.createElement('div');
-  box.style.cssText='display:block;max-width:900px;width:100%;overflow:hidden;white-space:normal;container-type:inline-size';
-  script.before(box);
-  const panel = box.attachShadow({mode:'open'});
-  const lettering = String.raw`    ____  ___    __    ___  ______
-   / __ \/   |  / /   /   |/_  __/
-  / / / / /| | / /   / /| | / /
- / /_/ / ___ |/ /___/ ___ |/ /
-/_____/_/  |_/_____/_/  |_/_/`;
-  const stars = Array.from({length:58},(_,i)=>'<i style="left:'+((i*47+7)%99)+'%;top:'+((i*i*29+7*i+6)%62)+'%;animation-delay:-'+i*.31+'s"></i>').join('');
-  const pines = Array.from({length:25},(_,i)=>{
-    const x=i*38-6, tall=(35+Math.abs(i-12)*8+(i*31)%49);
-    return '<path transform="translate('+x+' 307) scale('+(tall/100)+')" d="M0 -100L-11 -72H-6L-18 -49H-10L-25 -24H-15L-31 0H31L15 -24H25L10 -49H18L6 -72H11Z"/>';
-  }).join('');
-  panel.innerHTML=`<style>
-  *{box-sizing:border-box}
-  section{position:relative;isolation:isolate;overflow:hidden;text-align:center;
-  font:bold 1.11111cqw/1 monospace;white-space:normal;color:#ffeac0;
-  background:linear-gradient(#110e30 2%,#492065 31%,#e44978 51%,#ffac49 66%,#120b26 67%);
-  border-radius:1.2em;box-shadow:inset 0 0 0 .18em #ffbd6b}
-  i{position:absolute;background:#fff6cb;width:.24em;height:.24em;animation:tw 3s alternate infinite;z-index:-1}
-  i:nth-child(5n){box-shadow:0 0 .65em #fff,0 .26em #fff,0 -.26em #fff,.26em 0 #fff,-.26em 0 #fff}
-  svg{position:absolute;left:0;top:0;width:100%;height:auto;z-index:-1}
-  header{font:900 3.1em/1.2 monospace;letter-spacing:.38em;padding:.82em 0 0 .38em;color:#92ffea;text-shadow:0 0 .55em #42ffda95}
-  pre{display:block;font:bold 3.84em/.99 "Courier New",monospace;text-align:left;white-space:pre;width:max-content;max-width:100%;padding:0;margin:.84em auto 0;overflow:visible;letter-spacing:0;color:#ffeda6;filter:drop-shadow(0 2px 1px #460729);text-shadow:0 .076em #ff5a49,0 .14em #b21e62,0 .19em #471349,0 0 .055em #38091d,0 0 .36em #ffb02999}
-  .tap{display:flex;align-items:center;justify-content:center;gap:1.8em;margin-top:3em;height:9em}
-  .tap span{font:7.7em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;animation:clink 3.4s ease-in-out infinite;display:block}
-  .tap .flip{transform:scaleX(-1)}
-  strong{display:block;font:1000 italic 8.3em/1 Arial,sans-serif;letter-spacing:-.035em;color:#ffefbb;text-shadow:0 .05em #ff9225,0 .1em #f33c65,0 .15em #932565;animation:toast 3.4s infinite}
-  footer{font:bold 2em/1.5 monospace;letter-spacing:.11em;color:#91ffde;padding:1.1em 0 1.2em}
-  @keyframes clink{0%,100%,20%,80%{transform:translateX(.4em) rotate(10deg)}43%,49%{transform:translate(-.21em,-.12em) rotate(-16deg)}}
-  @keyframes toast{0%,40%,75%,100%{transform:scale(.96)}44%,50%{transform:scale(1.06);color:white;filter:drop-shadow(0 0 .18em #ff667e)}}
-  @keyframes tw{to{opacity:.26}}
-  @media(prefers-reduced-motion:reduce){section *{animation:none!important}}
-  </style><section aria-label="BeerDang - Dalat, Cheers!">
-  ${stars}<svg viewBox="0 0 900 610" aria-hidden="true">
-  <defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffef94"/><stop offset="1" stop-color="#ff4e6f"/></linearGradient></defs>
-  <circle cx="450" cy="159" r="71" fill="url(#sun)"/>
-  <path fill="#602260" d="M0 152L81 197 132 164 310 275 373 230 459 263 558 202 597 210 747 154 821 202 900 131V380H0Z"/>
-  <path fill="#291442" d="M0 213L123 231 205 212 308 256 444 300 569 242 665 257 781 211 900 239V365H0Z"/>
-  <g fill="#100d26">${pines}<path d="M0 304H900V610H0Z"/></g></svg>
-  <header>BEERDANG</header><pre aria-label="DALAT"></pre>
-  <div class="tap"><div class="flip"><span>&#127866;</span></div><div><span>&#127866;</span></div></div><strong>CHEERS!</strong>
-  <footer>COLD BEER &nbsp; / &nbsp; PINE TREES &nbsp; / &nbsp; NO CARRIER</footer>
-  </section>`;
-  panel.querySelector('pre').textContent=lettering;
-})();
-</script>
-<aside>
-<label for="line">TELEHACK / SET PLAN</label>
-<form><input id="line" readonly spellcheck="false" value="BEERDANG | DALAT | CHEERS!"><button type="button" id="copy">Copy Plan</button></form>
-</aside>
+<header>BEERDANG &nbsp; / &nbsp; TELEHACK</header>
+<h1>Dalat at dusk</h1>
+<p>Run <code>set plan</code>, paste this line, then enter a blank line to save.</p>
+<textarea rows="1" id="line" aria-label="Telehack plan" readonly spellcheck="false">&lt;script src="https://beerdang159.github.io/Beer/profile.js"&gt;&lt;/script&gt;</textarea>
+<nav><button type="button" id="copy">Copy Plan</button><a href="https://telehack.com/u/beerdang">View profile</a><button type="button" id="motion">Pause fireflies</button></nav>
 </main>
 <script>
-const line=document.querySelector('#line'),copy=document.querySelector('#copy'),pause=document.querySelector('#pause');
-if(location.protocol==='https:') line.value='DALAT / CHEERS!  '+new URL('./',location.href).href;
-copy.onclick=async()=>{try{await navigator.clipboard.writeText(line.value);copy.textContent='Copied!'}catch{line.select();copy.textContent='Press Ctrl+C'}};
-const root=document.querySelector('main div').shadowRoot;
-if(!root.getAnimations().length)pause.hidden=true;
-pause.onclick=()=>{const frozen=pause.textContent==='Resume';root.getAnimations().forEach(a=>frozen?a.play():a.pause());pause.textContent=frozen?'Pause':'Resume'};
+const line=document.querySelector('#line'),copy=document.querySelector('#copy'),motion=document.querySelector('#motion');
+line.onclick=()=>line.select();
+copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(line.value);copy.textContent='Copied!'}
+  catch{line.select();copy.textContent='Press Ctrl+C'}
+};
+const air=document.querySelector('#bd-dalat-sky')?.shadowRoot;
+if(!air?.getAnimations().length)motion.hidden=true;
+motion.onclick=()=>{
+  const paused=motion.textContent.startsWith('Resume');
+  air.getAnimations().forEach(a=>paused?a.play():a.pause());
+  motion.textContent=paused?'Pause fireflies':'Resume fireflies';
+};
 </script>
 </body></html>
