@@ -9,17 +9,74 @@
     sky.style.cssText = 'position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:block;user-select:none;background:#06091c';
     const root = sky.attachShadow({mode:'open'});
     root.innerHTML = `<style>
-    canvas,.air{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .sky,.air{position:absolute;inset:0;width:100%;height:100%;display:block}
     .air{overflow:hidden}
+    .toast{position:absolute;width:0;height:0;display:none}
+    .toast.active{display:block}
+    .pair{position:absolute;left:0;top:0}
+    .pair:first-child{transform:scaleX(-1)}
+    .glass{position:absolute;left:0;top:0;width:14em;height:17em;image-rendering:pixelated;
+      transform-origin:0 4em;transform:translate(3em,0) rotate(-8deg);
+      animation:cheers 3.2s ease-in-out infinite}
+    @keyframes cheers{
+      0%,12%,80%,100%{transform:translate(3em,0) rotate(-8deg)}
+      20%{transform:translate(3.7em,.55em) rotate(-4deg)}
+      33%,35%,52%,54%{transform:translate(0,-3em) rotate(-23deg)}
+      43%{transform:translate(2.15em,-1.5em) rotate(-10deg)}
+      68%{transform:translate(3.8em,.4em) rotate(-5deg)}
+    }
+    .spark{position:absolute;left:-.5em;top:-4.25em;width:1em;height:1em;
+      background:#fffbe4;box-shadow:0 0 2em #ffbf4e,0 1em #ffe381,0 -1em #ffe381,1em 0 #ffe381,-1em 0 #ffe381;
+      opacity:0;animation:chink 3.2s ease-out infinite}
+    .spark:nth-of-type(2){left:-3em;top:-3em;--side:-3em}
+    .spark:nth-of-type(3){left:2em;top:-3em;--side:3em}
+    @keyframes chink{
+      0%,32.9%,48%,51.9%,67%,100%{opacity:0;transform:scale(.3)}
+      33%,52%{opacity:1;transform:scale(.7)}
+      38%,57%{opacity:1;transform:translate(var(--side,0em),-3em) scale(1)}
+      47.9%,66.9%{opacity:0;transform:translate(var(--side,0em),-5em) scale(.35)}
+    }
     i{position:absolute;display:block;background:#fff8bc;width:2px;height:2px;box-shadow:0 0 6px 1px #ffc34b;animation:glimmer 5s ease-in-out infinite alternate}
     @keyframes glimmer{0%,100%{opacity:.08;transform:translate(0,0)}55%{opacity:.9;transform:translate(12px,-19px)}}
-    @media(prefers-reduced-motion:reduce){i{animation:none;opacity:.54}}
-    </style><canvas></canvas><div class="air"></div>`;
+    @media(prefers-reduced-motion:reduce){i{animation:none;opacity:.54}.glass,.spark{animation:none}}
+    </style><canvas class="sky"></canvas><div class="air"></div>
+    <div class="toast"><div class="pair"></div><div class="pair"></div><b class="spark"></b><b class="spark"></b><b class="spark"></b></div>`;
     if (getComputedStyle(document.body).isolation === 'auto') document.body.style.isolation='isolate';
     document.body.prepend(sky);
     const canvas = root.querySelector('canvas'), air = root.querySelector('.air');
     const ctx = canvas.getContext('2d');
     if (!ctx) {sky.remove();return;}
+    // Mirror a pixel-art stein around the meeting point of the two rims.
+    const toast=root.querySelector('.toast');
+    const mug=[
+      '   oo   oo',
+      '  ooooopooo',
+      ' ooooooopooo',
+      'oooopooooooo',
+      'ooooooooooo',
+      'owowwwwwdwf',
+      'foohwwwwdwffff',
+      'fwhhwawdawf  f',
+      'fahwwawdawf  f',
+      'fwwawawdawf  f',
+      'fwhwwawdawf  f',
+      'fwhawawdawffff',
+      'fwwwwwwwwdf',
+      'faaaaaaaaaf',
+      'fwwwwwwwwwf',
+      'fffffffffff',
+      ' fffffffff'
+    ];
+    const colors={o:'#fffdeb',p:'#ffe5a8',f:'#ffe9b0',h:'#fff4a4',w:'#ffb222',a:'#ea7517',d:'#b34b1a'};
+    for(const side of toast.querySelectorAll('.pair')){
+      const glass=document.createElement('canvas');
+      glass.className='glass';glass.width=14;glass.height=mug.length;
+      const ink=glass.getContext('2d');
+      if(ink)mug.forEach((row,y)=>[...row].forEach((ch,x)=>{
+        if(colors[ch]){ink.fillStyle=colors[ch];ink.fillRect(x,y,1,1);}
+      }));
+      side.append(glass);
+    }
     const alphabet = {
       D:['11110','11001','11001','11001','11001','11001','11110'],
       A:['01110','11011','11011','11111','11011','11011','11011'],
@@ -149,6 +206,7 @@
       shade.addColorStop(1,'#04051c1a');
       rect(0,0,w,h,shade);
       const unit=Math.floor(Math.min(w*.41/29,h*.068/7));
+      toast.classList.toggle("active",wide && unit>=3);
       if(wide && unit>=3){
         const drawType=(dx,dy,ink)=>{
           [...'DALAT'].forEach((ch,j)=>alphabet[ch].forEach((row,y)=>[...row].forEach((bit,x)=>{
@@ -160,15 +218,10 @@
         c.font='bold '+Math.max(11,unit*1.65)+'px monospace';
         c.fillStyle='#73ffdf';c.fillText('B E E R D A N G',cx,h*.124);
         c.fillStyle='#ffd991';c.fillText('C H E E R S !',cx,h*.15+unit*10.7);
-        const mug=['  ...  ',' .ooo. ','ooooooo','ooooooo','owwwww#','owwwww###','owawaw# #','owawaw# #','owawaw###','owawaw#','owwwww#','#######'];
-        const paint={o:'#fffbe0',w:'#ffb62e',a:'#eb7618','#':'#ffe4a8'};
-        for(const dir of [-1,1]){
-          c.save();c.translate(cx+dir*unit*1.45,h*.848);c.scale(dir,1);c.rotate(-.21);
-          mug.forEach((row,y)=>[...row].forEach((v,x)=>{
-            if(paint[v])rect(x*3,y*3,3,3,paint[v]);
-          }));
-          c.restore();
-        }
+        // Keep motion independent from the static landscape.
+        toast.style.left=(100*cx/w)+'%';
+        toast.style.top='84.8%';
+        toast.style.fontSize=Math.min(width*.0036,height*.004) + 'px';
         c.fillStyle='#ffdca4';c.fillText('COLD BEER  /  WARM HEARTS',cx,h*.936);
       }
       air.replaceChildren();
